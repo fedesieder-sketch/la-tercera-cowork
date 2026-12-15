@@ -53,8 +53,12 @@ escribir el primer spec.
 ## Paso 3 — Renderizar
 
 ```bash
-python scripts/render_placa.py placas.json --salida render/
+python "$CLAUDE_SKILL_DIR/scripts/render_placa.py" placas.json --salida render/
 ```
+
+`$CLAUDE_SKILL_DIR` es la carpeta de esta skill. Si la variable no esta definida, buscá
+donde quedo instalada la skill y usá la ruta completa: el script, las tipografias y los
+logos van juntos, asi que tiene que ser el que esta dentro de la skill.
 
 - Sin argumentos de ids, renderiza todas las placas del archivo.
 - `--ids 1-1 1-2` renderiza solo esas.
@@ -89,5 +93,6 @@ se corte, que el texto se lea sobre la foto, que el logo este.
 
 - `references/identidad.md` — tipografias, colores, layout, logo, fotos. La guia completa.
 - `references/spec.md` — todos los campos del JSON, con ejemplos.
+- `assets/ejemplo/placas.json` — un spec minimo para copiar y empezar.
 - `references/plantilla-html.md` — como usar la plantilla HTML (solo si tenes Chrome,
   por ejemplo en la app de escritorio; en Cowork usa el renderizador de Python).

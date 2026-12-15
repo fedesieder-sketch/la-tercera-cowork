@@ -54,14 +54,16 @@ def fuente(familia, tam, negrita=False):
     if not os.path.exists(ruta):
         sys.exit("No encuentro la tipografia %s. Tendria que estar en %s" % (archivo, FUENTES))
     f = ImageFont.truetype(ruta, max(1, int(tam)))
+    f.negrita_real = False
     if familia == "open" and negrita:
-        try:                      # OpenSans.ttf es variable: pedimos el eje Bold
-            f.set_variation_by_name("Bold")
-        except Exception:
-            try:
-                f.set_variation_by_axes([700])
+        for intento in (lambda: f.set_variation_by_name("Bold"),
+                        lambda: f.set_variation_by_axes([700])):
+            try:                  # OpenSans.ttf es variable: pedimos el eje Bold
+                intento()
+                f.negrita_real = True
+                break
             except Exception:
-                pass              # sin ejes: queda el trazo como plan B
+                continue          # sin ejes variables: queda el trazo como plan B
     _cache[clave] = f
     return f
 
@@ -209,7 +211,7 @@ def dibujar_parrafo(draw, texto, x, y, tam, ancho_max, color, acento, interlinea
         ancho = sum(ancho_texto(p, f) for p, _, _, f in linea)
         cx = x + (ancho_max - ancho) // 2 if centrado else x
         for palabra, negrita, ac, f in linea:
-            trazo = 1 if (negrita and familia == "open" and "Bold" not in str(getattr(f, "font", ""))) else 0
+            trazo = 1 if (negrita and not getattr(f, "negrita_real", False)) else 0
             draw.text((cx, y), palabra, font=f, fill=rgb(acento) if ac else rgb(color),
                       stroke_width=0, stroke_fill=None)
             if trazo:
@@ -428,8 +430,12 @@ def main():
     with open(a.spec, encoding="utf-8") as fh:
         datos = json.load(fh)
     base = os.path.dirname(os.path.abspath(a.spec))
-    placas = datos if any(isinstance(v, dict) for v in datos.values()) and "titulo" not in datos \
-        else {a.nombre: datos}
+    campos = ("formato", "titulo", "bajada", "foto", "datos", "logo", "fondo", "etiqueta")
+    una_sola = any(k in datos for k in campos)
+    placas = {a.nombre: datos} if una_sola else datos
+    for pid, p in placas.items():
+        if not isinstance(p, dict):
+            sys.exit("La placa '%s' no es un objeto JSON." % pid)
     ids = a.ids or list(placas.keys())
     for pid in ids:
         if pid not in placas:

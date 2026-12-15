@@ -9,7 +9,7 @@ Una placa es un objeto JSON. Un archivo puede tener varias, con un id cada una:
 }
 ```
 
-Render: `python scripts/render_placa.py placas.json --salida render/`
+Render: `python "$CLAUDE_SKILL_DIR/scripts/render_placa.py" placas.json --salida render/`
 Sale un PNG por id: `render/1-1.png`, `render/1-2.png`.
 
 Las rutas de las fotos son relativas **al archivo JSON**.
