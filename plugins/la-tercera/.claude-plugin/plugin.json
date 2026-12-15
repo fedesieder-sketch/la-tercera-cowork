@@ -1,0 +1,13 @@
+{
+  "name": "la-tercera",
+  "displayName": "La Tercera - Comunicacion",
+  "version": "1.0.0",
+  "description": "Las herramientas de comunicacion de La Tercera (Bariloche): flyers y placas con la identidad de la orga, copys de Instagram con la voz de la casa, guion y armado de videos, y el contexto de la organizacion para no inventar datos.",
+  "author": {
+    "name": "La Tercera Bariloche",
+    "url": "https://www.latercerabariloche.com/"
+  },
+  "homepage": "https://www.latercerabariloche.com/",
+  "license": "MIT",
+  "keywords": ["flyers", "instagram", "video", "comunicacion", "bariloche"]
+}

@@ -1,0 +1,21 @@
+{
+  "ejemplo-feed": {
+    "formato": "feed",
+    "fondo": "#161817",
+    "tinte": "#1f3b6e",
+    "semilla": 12,
+    "datos": { "izq": ["Martes 19/02", "20 H"], "der": ["CASA LATE", "Onelli 2067"] },
+    "titulo": [["Habra un evento"], ["increible", true]],
+    "bajada": "Comeremos, bailaremos y habra <b>invitadxs</b>.",
+    "flecha": true,
+    "logo": "cuadrado-blanco"
+  },
+  "ejemplo-story": {
+    "formato": "story",
+    "fondo": "#161817",
+    "etiqueta": "en casa late",
+    "titulo": [["Habra un evento"], ["increible", true]],
+    "bajada": "Martes 19/02, 20 h, Onelli 2067.",
+    "logo": "cuadrado-celeste"
+  }
+}

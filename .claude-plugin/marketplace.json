@@ -1,0 +1,18 @@
+{
+  "name": "la-tercera-bariloche",
+  "description": "Herramientas de comunicacion de La Tercera (Bariloche): flyers, copys de Instagram, videos y contexto de la organizacion.",
+  "owner": {
+    "name": "La Tercera Bariloche",
+    "url": "https://www.latercerabariloche.com/"
+  },
+  "plugins": [
+    {
+      "name": "la-tercera",
+      "source": "./plugins/la-tercera",
+      "displayName": "La Tercera - Comunicacion",
+      "description": "Disenar flyers y placas, escribir copys de Instagram, planificar videos y conocer el contexto de la organizacion, todo con la identidad de La Tercera.",
+      "category": "comunicacion",
+      "tags": ["flyers", "instagram", "video", "diseno", "la-tercera", "bariloche"]
+    }
+  ]
+}
