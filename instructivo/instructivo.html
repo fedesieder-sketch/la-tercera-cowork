@@ -36,7 +36,7 @@
   .cabeza .tema{font-family:'Bebas';font-size:13pt;letter-spacing:1px}
 
   /* ---------- pasos ---------- */
-  .paso{display:flex;gap:5mm;margin-bottom:5.5mm;break-inside:avoid}
+  .paso{display:flex;gap:5mm;margin-bottom:4.5mm;break-inside:avoid}
   .bolita{flex:0 0 11mm;height:11mm;border-radius:50%;background:#161817;color:#fff;
           font-family:'Bebas';font-size:17pt;display:flex;align-items:center;justify-content:center;padding-top:1mm}
   .paso .cuerpo{flex:1}
@@ -53,6 +53,13 @@
          letter-spacing:.3px;text-align:center;margin-top:2mm}
   .boton{display:inline-block;background:#161817;color:#fff;border-radius:1.2mm;
          padding:1.6mm 4mm;font-weight:700;font-size:9pt}
+
+  /* ---------- capturas ---------- */
+  .captura{margin-top:3mm;border-radius:2mm;overflow:hidden;border:1pt solid #dfe3e2}
+  .captura img{display:block;width:100%}
+  .captura.angosta{width:43mm}
+  .captura.media{width:88mm}
+  .pieimg{font-size:8.5pt;color:#8a908f;margin-top:1.2mm;margin-bottom:0}
 
   /* ---------- cajas ---------- */
   .caja{border-left:3.5pt solid #3ED6D2;background:#f2fbfb;padding:4mm 5mm;margin:5mm 0;break-inside:avoid}
@@ -131,76 +138,92 @@
     <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
 </section>
 
-<!-- ============ 2. INSTALAR ============ -->
+<!-- ============ 2. INSTALAR (1 de 2) ============ -->
 <section class="hoja">
-  <div class="cabeza"><span class="tema">Cómo se instala</span><span class="nro">2</span></div>
+  <div class="cabeza"><span class="tema">Cómo se instala &middot; 1 de 2</span><span class="nro">2</span></div>
 
-  <h2>Seis pasos, una sola vez</h2>
-  <p class="chico gris" style="margin-bottom:6mm">Esto se hace desde la computadora, en el
-  navegador. No hay que instalar ningún programa.</p>
+  <h2>Siete pasos, una sola vez</h2>
+  <p class="chico gris" style="margin-bottom:5mm">Desde la computadora, en el navegador.
+  No hay que instalar ningún programa. Las fotos son de la pantalla de verdad; lo que está
+  marcado en celeste es lo que hay que tocar.</p>
 
   <div class="paso">
     <div class="bolita">1</div>
     <div class="cuerpo">
       <h3>Entrá a claude.ai</h3>
-      <p>Y fijate que estés con tu cuenta iniciada.</p>
+      <p>Con tu cuenta iniciada.</p>
     </div>
   </div>
 
   <div class="paso">
     <div class="bolita">2</div>
     <div class="cuerpo">
-      <h3>Abrí el menú de la izquierda</h3>
-      <p>Buscá <b>Customize</b>. En algunas versiones dice <b>Explore</b>. Es lo mismo.</p>
+      <h3>En el menú de la izquierda, tocá Plugins</h3>
+      <p>Está abajo de Explorar. Si no ves el menú, abrilo con el botón de arriba a la
+      izquierda.</p>
+      <div class="captura angosta"><img src="capturas/01-menu.png"></div>
     </div>
   </div>
 
   <div class="paso">
     <div class="bolita">3</div>
     <div class="cuerpo">
-      <h3>Entrá a la pestaña Plugins</h3>
-      <p>Ojo acá: arriba vas a ver <b>Skills</b>, <b>Connectors</b> y <b>Plugins</b>.
-      Tenés que ir a <b>Plugins</b>. Es el error más común.</p>
-      <div class="pantalla">
-        <div class="fila"><span class="cuadrito"></span>Skills</div>
-        <div class="fila"><span class="cuadrito"></span>Connectors</div>
-        <div class="fila marcada"><span class="cuadrito"></span>Plugins &nbsp;← acá</div>
-      </div>
+      <h3>Arriba a la derecha, tocá Agregar</h3>
+      <p>No toques las pestañas Todo, Conectores ni Skills: no hace falta.</p>
+      <div class="captura"><img src="capturas/02-agregar.png"></div>
     </div>
   </div>
 
   <div class="paso">
     <div class="bolita">4</div>
     <div class="cuerpo">
-      <h3>Tocá Add y después Add marketplace</h3>
-      <p>El botón <span class="boton">Add</span> está arriba a la derecha. Al tocarlo se
-      abre una listita: elegí <b>Add marketplace</b>.</p>
+      <h3>En la lista, elegí Agregar marketplace</h3>
+      <p>Es la última opción, abajo de todo.</p>
+      <div class="captura" style="width:72mm"><img src="capturas/03-menu-agregar.png"></div>
     </div>
   </div>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+<!-- ============ 2. INSTALAR (2 de 2) ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Cómo se instala &middot; 2 de 2</span><span class="nro">2</span></div>
 
   <div class="paso">
     <div class="bolita">5</div>
     <div class="cuerpo">
-      <h3>Pegá esta dirección y confirmá</h3>
-      <div class="campo">fedesieder-sketch/la-tercera-cowork</div>
-      <p class="chico gris" style="margin-top:2mm">Tal cual, con el guion del medio y la
-      barra. Sin www, sin https, sin punto al final.</p>
+      <h3>Elegí “Agregar desde un repositorio”</h3>
+      <p>La de abajo. La de arriba lleva a los marketplaces de Anthropic, que no es el
+      nuestro.</p>
+      <div class="captura media"><img src="capturas/04-repositorio.png"></div>
     </div>
   </div>
 
   <div class="paso">
     <div class="bolita">6</div>
     <div class="cuerpo">
-      <h3>Instalá el plugin</h3>
-      <p>Te va a aparecer <b>La Tercera — Comunicación</b>. Tocá <span class="boton">Install</span>.
-      Si te ofrece <b>Sync automatically</b>, dejalo prendido: así te llegan solas las
-      mejoras que vayamos haciendo.</p>
+      <h3>Pegá la dirección y tocá Sincronizar</h3>
+      <div class="campo">fedesieder-sketch/la-tercera-cowork</div>
+      <p class="chico gris" style="margin:1.5mm 0 0">Tal cual: con el guion del medio y la
+      barra. Sin www, sin https, sin punto al final.</p>
+      <div class="captura media"><img src="capturas/05-url.png"></div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">7</div>
+    <div class="cuerpo">
+      <h3>Instalá “La Tercera — Comunicación”</h3>
+      <p>Te va a aparecer en la lista. Tocá <b>Instalar</b>. Si te ofrece sincronizar
+      automáticamente, dejalo prendido: así te llegan solas las mejoras.</p>
     </div>
   </div>
 
   <div class="caja">
-    <p><b>Listo, ya está.</b> No hay nada más que configurar. No hace falta volver a
-    hacerlo nunca más, ni en cada chat.</p>
+    <p><b>Listo, ya está.</b> No hay nada más que configurar, ni que repetirlo en cada
+    chat.</p>
   </div>
 
   <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
@@ -286,9 +309,9 @@
 
   <h2>Los cuatro problemas de siempre</h2>
 
-  <h3 style="margin-top:6mm">No me aparece “Add marketplace”</h3>
-  <p>Estás en la pestaña equivocada. Fijate que diga <b>Plugins</b> arriba, no
-  <b>Skills</b>. Son parecidas y están pegadas.</p>
+  <h3 style="margin-top:6mm">No encuentro “Agregar marketplace”</h3>
+  <p>Fijate que estés en <b>Plugins</b>, la del menú de la izquierda, y que hayas tocado el
+  botón <b>Agregar</b> de arriba a la derecha. Es la última opción de esa lista.</p>
 
   <h3>Lo instalé pero no usa las herramientas</h3>
   <p>Decíselo de frente la primera vez: <i>“usá la skill de flyers de La Tercera”</i>.

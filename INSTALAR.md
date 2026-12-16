@@ -8,8 +8,8 @@ Si te pasaron el archivo **La-Tercera-Comunicacion.zip** por WhatsApp o por Driv
 
 1. Bajalo a la computadora. No hace falta descomprimirlo.
 2. Entra a **claude.ai** y abri el menu de la izquierda.
-3. Busca **Customize** (en algunas versiones dice **Explore**) y entra a **Plugins**.
-4. Toca **Add** y despues **Upload plugin**.
+3. En el menu de la izquierda, toca **Plugins**.
+4. Toca **Agregar** y despues **Subir plugin**.
 5. Elegi el archivo .zip.
 
 Listo. La contra de este camino: cuando el paquete mejore, hay que repetirlo con el
@@ -17,17 +17,22 @@ archivo nuevo.
 
 ## Camino 2: con el repositorio (se actualiza solo)
 
-1. Entra a **claude.ai** y abri el menu de la izquierda.
-2. Busca **Customize** (o **Explore**) y entra a **Plugins**.
-3. Toca **Add** y despues **Add marketplace**.
-4. Pega esto y confirma:
+1. Entra a **claude.ai**.
+2. En el menu de la izquierda, toca **Plugins**.
+3. Arriba a la derecha, toca **Agregar**.
+4. En la lista, elegi **Agregar marketplace**.
+5. Elegi **Agregar desde un repositorio** (la opcion de abajo).
+6. En **URL** pega esto y toca **Sincronizar**:
 
    ```
    fedesieder-sketch/la-tercera-cowork
    ```
 
-5. Te va a aparecer el plugin **La Tercera - Comunicacion**. Toca **Install**.
-6. Si te ofrece **Sync automatically**, dejalo prendido: asi te llegan solas las mejoras.
+7. Te va a aparecer **La Tercera - Comunicacion**. Toca **Instalar**. Si te ofrece
+   sincronizar automaticamente, dejalo prendido: asi te llegan solas las mejoras.
+
+Hay un instructivo en PDF con las capturas de cada paso en
+[instructivo/](instructivo/).
 
 ## Como se usa
 
@@ -51,8 +56,9 @@ Si te falta un dato, Claude te lo va a pedir en vez de inventarlo. Esa es la ide
 
 ## Si algo no anda
 
-**No me aparece "Add marketplace" ni "Upload plugin".** Fijate que estes en la seccion
-Plugins y no en Skills. Son parecidas pero distintas.
+**No encuentro "Agregar marketplace".** Fijate que estes en **Plugins**, la del menu de
+la izquierda, y que hayas tocado **Agregar** arriba a la derecha. Es la ultima opcion de
+esa lista.
 
 **Instale el plugin pero Claude no usa las skills.** Contale explicitamente que es para
 La Tercera: "usa la skill de flyers de La Tercera". A partir de ahi las agarra solo.
@@ -60,8 +66,7 @@ La Tercera: "usa la skill de flyers de La Tercera". A partir de ahi las agarra s
 **Los flyers no se renderizan.** El renderizador necesita Pillow. Pedile a Claude que
 corra `pip install pillow` y que vuelva a intentar.
 
-**Quiero ver que cambio.** En Customize > Plugins, abri el plugin y toca
-**Check for updates**.
+**Quiero ver que cambio.** En Plugins, abri el plugin y buscá la opcion de sincronizar.
 
 ## Que NO hace falta
 
