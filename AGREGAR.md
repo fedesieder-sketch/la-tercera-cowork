@@ -4,7 +4,8 @@ Una skill es una carpeta con un archivo `SKILL.md` adentro. Nada mas.
 
 ## Lo mas facil: pedirselo a Claude
 
-Abri una sesion de Claude Code en una copia de este repositorio y decile algo como:
+Clona este repositorio (`git clone https://github.com/fedesieder-sketch/la-tercera-cowork.git`), abri una sesion de Claude Code ahi adentro
+y decile algo como:
 
 > Agregá una skill nueva al plugin de La Tercera, que se llame `newsletter-la-tercera` y
 > sirva para armar el newsletter bimensual. Segui la forma de las que ya estan.

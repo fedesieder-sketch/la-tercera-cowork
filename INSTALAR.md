@@ -20,7 +20,12 @@ archivo nuevo.
 1. Entra a **claude.ai** y abri el menu de la izquierda.
 2. Busca **Customize** (o **Explore**) y entra a **Plugins**.
 3. Toca **Add** y despues **Add marketplace**.
-4. Pega la direccion del repositorio de La Tercera y confirma.
+4. Pega esto y confirma:
+
+   ```
+   fedesieder-sketch/la-tercera-cowork
+   ```
+
 5. Te va a aparecer el plugin **La Tercera - Comunicacion**. Toca **Install**.
 6. Si te ofrece **Sync automatically**, dejalo prendido: asi te llegan solas las mejoras.
 
@@ -40,7 +45,7 @@ Si te falta un dato, Claude te lo va a pedir en vez de inventarlo. Esa es la ide
 ## En Claude Code (la version de terminal)
 
 ```
-/plugin marketplace add <direccion del repositorio>
+/plugin marketplace add fedesieder-sketch/la-tercera-cowork
 /plugin install la-tercera@la-tercera-bariloche
 ```
 

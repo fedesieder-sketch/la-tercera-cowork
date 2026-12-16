@@ -18,8 +18,14 @@ tipografias, los colores, el logo, el tono y los criterios que ya venimos usando
 
 ## Como se instala
 
-Esta explicado paso a paso en **[INSTALAR.md](INSTALAR.md)**. Son dos minutos y se hace
-una sola vez.
+En claude.ai, en **Customize > Plugins > Add > Add marketplace**, pegando:
+
+```
+fedesieder-sketch/la-tercera-cowork
+```
+
+El paso a paso, con capturas de donde queda cada cosa, esta en
+**[INSTALAR.md](INSTALAR.md)**. Son dos minutos y se hace una sola vez.
 
 ## Como se le agregan cosas
 
