@@ -3,3 +3,6 @@ render/
 __pycache__/
 .DS_Store
 Thumbs.db
+
+# el zip se arma con armar-zip.py, no se versiona
+La-Tercera-Comunicacion.zip

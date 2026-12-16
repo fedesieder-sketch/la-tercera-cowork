@@ -2,21 +2,27 @@
 
 Se hace **una sola vez**. Despues se actualiza solo.
 
-## En Cowork o en claude.ai
+## Camino 1: con el archivo (el que anda hoy)
+
+Si te pasaron el archivo **La-Tercera-Comunicacion.zip** por WhatsApp o por Drive:
+
+1. Bajalo a la computadora. No hace falta descomprimirlo.
+2. Entra a **claude.ai** y abri el menu de la izquierda.
+3. Busca **Customize** (en algunas versiones dice **Explore**) y entra a **Plugins**.
+4. Toca **Add** y despues **Upload plugin**.
+5. Elegi el archivo .zip.
+
+Listo. La contra de este camino: cuando el paquete mejore, hay que repetirlo con el
+archivo nuevo.
+
+## Camino 2: con el repositorio (se actualiza solo)
 
 1. Entra a **claude.ai** y abri el menu de la izquierda.
-2. Busca **Customize** (en algunas versiones dice **Explore**) y entra a **Plugins**.
-3. Tocá **Add** y despues **Add marketplace**.
-4. Pegá esto y confirmá:
-
-   ```
-   latercera-bariloche/cowork
-   ```
-
-5. Te va a aparecer el plugin **La Tercera - Comunicacion**. Tocá **Install**.
+2. Busca **Customize** (o **Explore**) y entra a **Plugins**.
+3. Toca **Add** y despues **Add marketplace**.
+4. Pega la direccion del repositorio de La Tercera y confirma.
+5. Te va a aparecer el plugin **La Tercera - Comunicacion**. Toca **Install**.
 6. Si te ofrece **Sync automatically**, dejalo prendido: asi te llegan solas las mejoras.
-
-Listo. No hay nada mas que configurar.
 
 ## Como se usa
 
@@ -34,14 +40,14 @@ Si te falta un dato, Claude te lo va a pedir en vez de inventarlo. Esa es la ide
 ## En Claude Code (la version de terminal)
 
 ```
-/plugin marketplace add latercera-bariloche/cowork
+/plugin marketplace add <direccion del repositorio>
 /plugin install la-tercera@la-tercera-bariloche
 ```
 
 ## Si algo no anda
 
-**No me aparece "Add marketplace".** Fijate que estes en la seccion Plugins y no en
-Skills. Son parecidas pero distintas.
+**No me aparece "Add marketplace" ni "Upload plugin".** Fijate que estes en la seccion
+Plugins y no en Skills. Son parecidas pero distintas.
 
 **Instale el plugin pero Claude no usa las skills.** Contale explicitamente que es para
 La Tercera: "usa la skill de flyers de La Tercera". A partir de ahi las agarra solo.
