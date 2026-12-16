@@ -7,7 +7,7 @@ Se hace **una sola vez**. Despues se actualiza solo.
 Si te pasaron el archivo **La-Tercera-Comunicacion.zip** por WhatsApp o por Drive:
 
 1. Bajalo a la computadora. No hace falta descomprimirlo.
-2. Entra a **claude.ai** y abri el menu de la izquierda.
+2. Entra a **claude.ai**.
 3. En el menu de la izquierda, toca **Plugins**.
 4. Toca **Agregar** y despues **Subir plugin**.
 5. Elegi el archivo .zip.
