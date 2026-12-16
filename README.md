@@ -24,8 +24,16 @@ En claude.ai, en **Customize > Plugins > Add > Add marketplace**, pegando:
 fedesieder-sketch/la-tercera-cowork
 ```
 
-El paso a paso, con capturas de donde queda cada cosa, esta en
-**[INSTALAR.md](INSTALAR.md)**. Son dos minutos y se hace una sola vez.
+El paso a paso esta en **[INSTALAR.md](INSTALAR.md)**. Son dos minutos y se hace una
+sola vez.
+
+Para repartir entre lxs compas hay un instructivo en PDF, con la identidad de la orga:
+**[Instructivo La Tercera.pdf](instructivo/Instructivo%20La%20Tercera.pdf)**. Se arma de
+nuevo con:
+
+```
+instructivo/armar-pdf.sh
+```
 
 ## Como se le agregan cosas
 

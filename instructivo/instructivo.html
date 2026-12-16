@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Herramientas de La Tercera — cómo se instalan y cómo se usan</title>
+<style>
+  @font-face{font-family:'Bebas';src:url('../plugins/la-tercera/skills/flyers-la-tercera/assets/fuentes/BebasNeue-Regular.ttf')}
+  @font-face{font-family:'OpenSans';src:url('../plugins/la-tercera/skills/flyers-la-tercera/assets/fuentes/OpenSans.ttf');font-weight:300 800}
+
+  @page{size:A4;margin:0}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'OpenSans';color:#161817;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  .hoja{width:210mm;height:297mm;padding:18mm 17mm 14mm;position:relative;page-break-after:always;overflow:hidden}
+  .hoja:last-child{page-break-after:auto}
+
+  h1{font-family:'Bebas';font-size:58pt;line-height:.92;letter-spacing:.5px}
+  h2{font-family:'Bebas';font-size:30pt;line-height:1;letter-spacing:.5px;margin-bottom:5mm}
+  h3{font-family:'Bebas';font-size:19pt;line-height:1;letter-spacing:.4px;margin-bottom:2.5mm}
+  p{font-size:11pt;line-height:1.5;margin-bottom:3.5mm}
+  b{font-weight:700}
+  .chico{font-size:9.5pt;line-height:1.45}
+  .gris{color:#5c6160}
+
+  /* ---------- portada ---------- */
+  .tapa{background:#161817;color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+  .tapa h1{color:#fff}
+  .tapa .acento{color:#3ED6D2}
+  .tapa .bajada{font-size:13pt;line-height:1.5;max-width:140mm;margin-top:7mm}
+  .tapa .logo{width:26mm}
+  .sello{display:inline-block;background:#3ED6D2;color:#161817;font-family:'Bebas';font-size:15pt;
+         letter-spacing:1px;padding:2mm 4mm 1mm;margin-bottom:8mm}
+
+  /* ---------- encabezado de hoja ---------- */
+  .cabeza{display:flex;justify-content:space-between;align-items:baseline;
+          border-bottom:2.5pt solid #161817;padding-bottom:2.5mm;margin-bottom:7mm}
+  .cabeza .nro{font-family:'Bebas';font-size:13pt;letter-spacing:1px;color:#3ED6D2}
+  .cabeza .tema{font-family:'Bebas';font-size:13pt;letter-spacing:1px}
+
+  /* ---------- pasos ---------- */
+  .paso{display:flex;gap:5mm;margin-bottom:5.5mm;break-inside:avoid}
+  .bolita{flex:0 0 11mm;height:11mm;border-radius:50%;background:#161817;color:#fff;
+          font-family:'Bebas';font-size:17pt;display:flex;align-items:center;justify-content:center;padding-top:1mm}
+  .paso .cuerpo{flex:1}
+  .paso h3{margin-bottom:1.5mm}
+  .paso p{margin-bottom:0}
+
+  /* ---------- maquetas de pantalla ---------- */
+  .pantalla{border:1.5pt solid #c9cfce;border-radius:2mm;background:#f6f8f8;padding:3mm;margin-top:3mm;font-size:9pt}
+  .fila{display:flex;align-items:center;gap:2.5mm;padding:1.8mm 2.5mm;border-radius:1.2mm;color:#5c6160}
+  .fila.marcada{background:#3ED6D2;color:#161817;font-weight:700}
+  .cuadrito{width:3.4mm;height:3.4mm;border:1.4pt solid currentColor;border-radius:.8mm;flex:0 0 auto}
+  .campo{border:1.5pt dashed #161817;border-radius:1.2mm;padding:3mm;background:#fff;
+         font-family:'Consolas','Courier New',monospace;font-weight:700;font-size:13pt;
+         letter-spacing:.3px;text-align:center;margin-top:2mm}
+  .boton{display:inline-block;background:#161817;color:#fff;border-radius:1.2mm;
+         padding:1.6mm 4mm;font-weight:700;font-size:9pt}
+
+  /* ---------- cajas ---------- */
+  .caja{border-left:3.5pt solid #3ED6D2;background:#f2fbfb;padding:4mm 5mm;margin:5mm 0;break-inside:avoid}
+  .caja.ojo{border-left-color:#161817;background:#f3f4f4}
+  .caja h3{margin-bottom:2mm}
+  .caja p:last-child{margin-bottom:0}
+
+  .dialogo{background:#f3f4f4;border-radius:2mm;padding:3.2mm 4.5mm;margin-bottom:2.5mm;font-size:10.5pt;line-height:1.4}
+  .dialogo:before{content:"Vos escribís:";display:block;font-family:'Bebas';font-size:11pt;
+                  letter-spacing:.8px;color:#5c6160;margin-bottom:1.5mm}
+  .dialogo.respuesta{background:#eafafa}
+  .dialogo.respuesta:before{content:"Claude contesta:"}
+
+  ul{margin:0 0 3.5mm 5mm;font-size:11pt;line-height:1.55}
+  li{margin-bottom:1.6mm}
+  .tilde{list-style:none;margin-left:0}
+  .tilde li{padding-left:7mm;position:relative}
+  .tilde li:before{content:"";position:absolute;left:0;top:1.3mm;width:3.6mm;height:3.6mm;
+                   border:1.6pt solid #161817;border-radius:.8mm}
+
+  .pie{position:absolute;left:17mm;right:17mm;bottom:9mm;display:flex;justify-content:space-between;
+       align-items:center;font-size:8.5pt;color:#8a908f;border-top:1pt solid #dfe3e2;padding-top:2.5mm}
+  .pie img{width:13mm;opacity:.75}
+</style></head>
+<body>
+
+<!-- ============ TAPA ============ -->
+<section class="hoja tapa">
+  <div>
+    <div class="sello">Para lxs compas</div>
+    <h1>Hacer flyers<br>y copys<br><span class="acento">sin sufrir</span></h1>
+    <p class="bajada">Instalamos las herramientas de comunicación de La Tercera en tu
+    Claude. Son cinco minutos, una sola vez, y después le pedís las cosas escribiendo
+    como le escribirías a una compa.</p>
+  </div>
+  <div>
+    <p class="bajada" style="font-size:11pt;margin-bottom:8mm">Si algo no te sale, no es
+    que seas un desastre con la computadora: es que lo explicamos mal. Avisanos y lo
+    arreglamos.</p>
+    <img class="logo" src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-blanco.png">
+  </div>
+</section>
+
+<!-- ============ 1. QUÉ ES ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Qué es esto</span><span class="nro">1</span></div>
+
+  <h2>Qué le vas a poder pedir</h2>
+  <p>Claude ya sabe escribir y diseñar. Lo que no sabe es cómo son las cosas de
+  <b>La Tercera</b>: qué tipografías usamos, dónde va el logo, cómo hablamos, qué es
+  Casa Late y qué es Casa Macacha.</p>
+  <p>Esto que vas a instalar es justamente eso: la forma de la casa, metida adentro de
+  Claude. Una vez instalado, podés pedirle:</p>
+
+  <ul>
+    <li><b>Flyers y placas</b> para el feed y para historias, con nuestras tipografías,
+      nuestros colores y el logo donde va. Te los entrega en PNG, listos para subir.</li>
+    <li><b>Copys de Instagram</b> con nuestra forma de hablar: voseo, lenguaje inclusivo,
+      los emojis como viñetas, el cierre de siempre.</li>
+    <li><b>Videos</b>: cómo armar una entrevista, qué frases entran, cómo van los
+      subtítulos.</li>
+    <li><b>Que no invente</b>: si le falta la fecha, la dirección o el precio del bono,
+      te lo pregunta en vez de inventarlo.</li>
+  </ul>
+
+  <div class="caja">
+    <h3>Dos cosas que conviene que sepas de entrada</h3>
+    <p><b>No publica nada.</b> Te deja el flyer y el texto; subirlo lo seguís haciendo vos,
+    y como siempre, se muestra antes de publicar.</p>
+    <p><b>No reemplaza a nadie.</b> Para una pieza rara, con collage o una idea visual
+    fuerte, Canva y una persona siguen siendo mejores. Esto es para lo que hacemos todas
+    las semanas.</p>
+  </div>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+<!-- ============ 2. INSTALAR ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Cómo se instala</span><span class="nro">2</span></div>
+
+  <h2>Seis pasos, una sola vez</h2>
+  <p class="chico gris" style="margin-bottom:6mm">Esto se hace desde la computadora, en el
+  navegador. No hay que instalar ningún programa.</p>
+
+  <div class="paso">
+    <div class="bolita">1</div>
+    <div class="cuerpo">
+      <h3>Entrá a claude.ai</h3>
+      <p>Y fijate que estés con tu cuenta iniciada.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">2</div>
+    <div class="cuerpo">
+      <h3>Abrí el menú de la izquierda</h3>
+      <p>Buscá <b>Customize</b>. En algunas versiones dice <b>Explore</b>. Es lo mismo.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">3</div>
+    <div class="cuerpo">
+      <h3>Entrá a la pestaña Plugins</h3>
+      <p>Ojo acá: arriba vas a ver <b>Skills</b>, <b>Connectors</b> y <b>Plugins</b>.
+      Tenés que ir a <b>Plugins</b>. Es el error más común.</p>
+      <div class="pantalla">
+        <div class="fila"><span class="cuadrito"></span>Skills</div>
+        <div class="fila"><span class="cuadrito"></span>Connectors</div>
+        <div class="fila marcada"><span class="cuadrito"></span>Plugins &nbsp;← acá</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">4</div>
+    <div class="cuerpo">
+      <h3>Tocá Add y después Add marketplace</h3>
+      <p>El botón <span class="boton">Add</span> está arriba a la derecha. Al tocarlo se
+      abre una listita: elegí <b>Add marketplace</b>.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">5</div>
+    <div class="cuerpo">
+      <h3>Pegá esta dirección y confirmá</h3>
+      <div class="campo">fedesieder-sketch/la-tercera-cowork</div>
+      <p class="chico gris" style="margin-top:2mm">Tal cual, con el guion del medio y la
+      barra. Sin www, sin https, sin punto al final.</p>
+    </div>
+  </div>
+
+  <div class="paso">
+    <div class="bolita">6</div>
+    <div class="cuerpo">
+      <h3>Instalá el plugin</h3>
+      <p>Te va a aparecer <b>La Tercera — Comunicación</b>. Tocá <span class="boton">Install</span>.
+      Si te ofrece <b>Sync automatically</b>, dejalo prendido: así te llegan solas las
+      mejoras que vayamos haciendo.</p>
+    </div>
+  </div>
+
+  <div class="caja">
+    <p><b>Listo, ya está.</b> No hay nada más que configurar. No hace falta volver a
+    hacerlo nunca más, ni en cada chat.</p>
+  </div>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+<!-- ============ 3. CÓMO SE USA ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Cómo se usa</span><span class="nro">3</span></div>
+
+  <h2>Le escribís como a una compa</h2>
+  <p>No hay comandos ni botones que apretar. Abrís un chat y le contás qué necesitás, en
+  castellano, como se lo dirías a alguien de la orga.</p>
+
+  <h3 style="margin-top:6mm">Para un flyer</h3>
+  <div class="dialogo">Necesito un flyer para la trivia del lunes 12 a las 18:30 en Casa
+  Macacha, Pje. Gutiérrez 890. Hay premio y bono contribución de $10.000 en puerta.</div>
+  <div class="dialogo respuesta">¿La palabra que querés que vaya grande es “trivia”?
+  ¿Y tenés una foto para el fondo, o lo hago con color?</div>
+  <p class="chico gris">Eso que hace ahí —preguntar en vez de inventar— es a propósito.</p>
+
+  <h3 style="margin-top:4.5mm">Para un copy</h3>
+  <div class="dialogo">Escribime el epígrafe de Instagram para este flyer.</div>
+
+  <h3 style="margin-top:4.5mm">Para el resumen de la semana</h3>
+  <div class="dialogo">Armame el resumen del finde para el reel: hubo apoyo escolar,
+  jornada de estufas y feria en Casa Late.</div>
+
+  <h3 style="margin-top:4.5mm">Para un video</h3>
+  <div class="dialogo">¿Qué tengo que tener en cuenta para editar la entrevista que
+  grabamos el sábado?</div>
+
+  <div class="caja ojo" style="margin-bottom:0">
+    <h3>Si no te sale como querías</h3>
+    <p>Decíselo y listo: <i>“el título muy chico”</i>, <i>“probá con fondo violeta”</i>,
+    <i>“más corto”</i>. Lo rehace las veces que haga falta, no hay que empezar de cero.</p>
+  </div>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+<!-- ============ 4. ANTES DE PEDIR ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Antes de pedir un flyer</span><span class="nro">4</span></div>
+
+  <h2>Tené esto a mano</h2>
+  <p>Lo más importante de un flyer no es el diseño: es <b>lo que queremos decir</b>. Si
+  juntás esto antes, sale en dos minutos. Si no, van a ser quince de idas y vueltas.</p>
+
+  <ul class="tilde">
+    <li><b>Qué es</b> la actividad, en pocas palabras.</li>
+    <li><b>Cuál es la palabra clave</b>, la que va grande. (“Torneo de <b>CATÁN</b>”,
+      “Marcha federal <b>UNIVERSITARIA</b>”.)</li>
+    <li><b>Día y hora.</b> Si todavía no están confirmados, no van en el flyer: van en el
+      texto del posteo.</li>
+    <li><b>Lugar y dirección.</b></li>
+    <li><b>Una línea de bajada</b> que invite o explique.</li>
+    <li><b>Los extras</b>: premios, invitadxs, si hay propuesta para las infancias, bono,
+      alias, teléfono de contacto.</li>
+    <li><b>La foto</b>, si querés que lleve. Si no, la hace con color y queda bien igual.</li>
+  </ul>
+
+  <div class="caja">
+    <h3>La regla de la casa</h3>
+    <p>Ante la duda, preguntar. Siempre. Vale para vos y vale para Claude: si no está
+    seguro de un dato, no lo inventa, te lo pregunta.</p>
+  </div>
+
+  <div class="caja ojo">
+    <h3>El error que más repetimos</h3>
+    <p><b>En Casa Late no hay peñas.</b> Las peñas son de Casa Macacha. En Casa Late hay
+    apoyo escolar, talleres, feria, cine, locros y trivias.</p>
+  </div>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+<!-- ============ 5. SI ALGO NO ANDA ============ -->
+<section class="hoja">
+  <div class="cabeza"><span class="tema">Si algo no anda</span><span class="nro">5</span></div>
+
+  <h2>Los cuatro problemas de siempre</h2>
+
+  <h3 style="margin-top:6mm">No me aparece “Add marketplace”</h3>
+  <p>Estás en la pestaña equivocada. Fijate que diga <b>Plugins</b> arriba, no
+  <b>Skills</b>. Son parecidas y están pegadas.</p>
+
+  <h3>Lo instalé pero no usa las herramientas</h3>
+  <p>Decíselo de frente la primera vez: <i>“usá la skill de flyers de La Tercera”</i>.
+  A partir de ahí las agarra solo.</p>
+
+  <h3>Dice que no puede hacer la imagen</h3>
+  <p>Le falta una pieza del programa que arma los PNG. Pedile: <i>“instalá pillow y
+  probá de nuevo”</i>. Lo resuelve solo.</p>
+
+  <h3>El flyer salió feo</h3>
+  <p>Decile qué no te gustó, con tus palabras. Y si no sale, no pierdas la tarde: pasalo
+  a Comunicación. Para eso estamos.</p>
+
+  <div class="caja" style="margin-top:9mm">
+    <h3>¿Dónde pedir ayuda?</h3>
+    <p>En el grupo de Comunicación. Si algo está mal explicado acá, o si se te ocurre algo
+    que estas herramientas deberían saber hacer, decilo: lo arreglamos una vez y le llega
+    a todxs.</p>
+  </div>
+
+  <p class="chico gris" style="margin-top:10mm">Las mejoras llegan solas si dejaste
+  prendido <b>Sync automatically</b>. No hay que reinstalar nada.</p>
+
+  <div class="pie"><span>Herramientas de comunicación de La Tercera</span>
+    <img src="../plugins/la-tercera/skills/flyers-la-tercera/assets/logos/Logo.LaTercera-cuadrado-negro.png"></div>
+</section>
+
+</body></html>
